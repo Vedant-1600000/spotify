@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone - Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span style="font-size: 24px;">🎵</span>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span style="font-size: 20px;">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span style="font-size: 20px;">🔍</span>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span style="font-size: 20px;">📚</span>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+            
+            <div class="playlists">
+                <h3>Playlists</h3>
+                <ul id="playlistList">
+                    <li>Liked Songs</li>
+                    <li>Chill Vibes</li>
+                    <li>Workout Mix</li>
+                    <li>Focus Flow</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Good Evening</h1>
+            </header>
+
+            <!-- Recently Played Section -->
+            <section class="music-section">
+                <h2>Recently Played</h2>
+                <div class="song-grid" id="songGrid">
+                    <!-- Songs will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Made For You Section -->
+            <section class="music-section">
+                <div class="section-header">
+                    <h2>Made For You</h2>
+                    <a href="#" class="see-all">See all</a>
+                </div>
+                <div class="song-grid" id="madeForYouGrid">
+                    <!-- Songs will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Popular Artists Section -->
+            <section class="music-section">
+                <div class="section-header">
+                    <h2>Popular Artists</h2>
+                    <a href="#" class="see-all">See all</a>
+                </div>
+                <div class="song-grid artist-grid" id="artistGrid">
+                    <!-- Artists will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Your Top Mixes Section -->
+            <section class="music-section">
+                <div class="section-header">
+                    <h2>Your Top Mixes</h2>
+                    <a href="#" class="see-all">See all</a>
+                </div>
+                <div class="song-grid" id="topMixesGrid">
+                    <!-- Mixes will be dynamically loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Bottom Music Player Bar -->
+    <footer class="player-bar">
+        <!-- Current Song Info -->
+        <div class="player-song-info">
+            <div id="playerAlbumCover" class="player-album-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 24px;">🎵</div>
+            <div class="player-song-details">
+                <div class="player-song-name" id="playerSongName">Select a song</div>
+                <div class="player-artist-name" id="playerArtistName">Artist</div>
+            </div>
+            <button class="like-btn" id="likeBtn" title="Save to Your Library">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 14s-6-4.5-6-8c0-2 1.5-3 3-3 1.5 0 3 1 3 3 0-2 1.5-3 3-3 1.5 0 3 1 3 3 0 3.5-6 8-6 8z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="control-btn small-btn" id="shuffleBtn" title="Shuffle">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M13.151.922a.75.75 0 1 0-1.06 1.06L13.109 3H11.16a3.75 3.75 0 0 0-2.873 1.34l-6.173 7.356A2.25 2.25 0 0 1 .39 12.5H0V14h.391a3.75 3.75 0 0 0 2.873-1.34l6.173-7.356a2.25 2.25 0 0 1 1.724-.804h1.947l-1.017 1.018a.75.75 0 0 0 1.06 1.06L15.98 3.75 13.15.922zM.391 3.5H0V2h.391c1.109 0 2.16.49 2.873 1.34L4.89 5.277l-.979 1.167-1.796-2.14A2.25 2.25 0 0 0 .39 3.5z"/>
+                        <path d="m7.5 10.723.98-1.167.957 1.14a2.25 2.25 0 0 0 1.724.804h1.947l-1.017-1.018a.75.75 0 1 1 1.06-1.06l2.829 2.828-2.829 2.828a.75.75 0 1 1-1.06-1.06L13.109 13H11.16a3.75 3.75 0 0 1-2.873-1.34l-.787-.938z"/>
+                    </svg>
+                </button>
+                
+                <button class="control-btn small-btn" id="prevBtn" title="Previous">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M3.3 1a.7.7 0 0 1 .7.7v5.15l9.95-5.744a.7.7 0 0 1 1.05.606v12.575a.7.7 0 0 1-1.05.607L4 9.149V14.3a.7.7 0 0 1-.7.7H1.7a.7.7 0 0 1-.7-.7V1.7a.7.7 0 0 1 .7-.7h1.6z"/>
+                    </svg>
+                </button>
+                
+                <button class="control-btn play-btn" id="playBtn" title="Play">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" id="playIcon">
+                        <path d="M3 1.713a.7.7 0 0 1 1.05-.607l10.89 6.288a.7.7 0 0 1 0 1.212L4.05 14.894A.7.7 0 0 1 3 14.288V1.713z"/>
+                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" id="pauseIcon" style="display: none;">
+                        <path d="M2.7 1a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7H2.7zm8 0a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-2.6z"/>
+                    </svg>
+                </button>
+                
+                <button class="control-btn small-btn" id="nextBtn" title="Next">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M12.7 1a.7.7 0 0 0-.7.7v5.15L2.05 1.107A.7.7 0 0 0 1 1.712v12.575a.7.7 0 0 0 1.05.607L12 9.149V14.3a.7.7 0 0 0 .7.7h1.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-1.6z"/>
+                    </svg>
+                </button>
+
+                <button class="control-btn small-btn" id="repeatBtn" title="Repeat">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M0 4.75A3.75 3.75 0 0 1 3.75 1h8.5A3.75 3.75 0 0 1 16 4.75v5a3.75 3.75 0 0 1-3.75 3.75H9.81l1.018 1.018a.75.75 0 1 1-1.06 1.06L6.939 12.75l2.829-2.828a.75.75 0 1 1 1.06 1.06L9.811 12h2.439a2.25 2.25 0 0 0 2.25-2.25v-5a2.25 2.25 0 0 0-2.25-2.25h-8.5A2.25 2.25 0 0 0 1.5 4.75v5A2.25 2.25 0 0 0 3.75 12H5v1.5H3.75A3.75 3.75 0 0 1 0 9.75v-5z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <span class="time-current" id="currentTime">0:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-filled" id="progressFilled"></div>
+                    <div class="progress-handle" id="progressHandle"></div>
+                </div>
+                <span class="time-total" id="totalTime">0:00</span>
+            </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="player-right-controls">
+            <button class="control-btn small-btn" id="queueBtn" title="Queue">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M15 15H1v-1.5h14V15zm0-4.5H1V9h14v1.5zm-14-7A2.5 2.5 0 0 1 3.5 1h9a2.5 2.5 0 0 1 0 5h-9A2.5 2.5 0 0 1 1 3.5zm2.5-1a1 1 0 0 0 0 2h9a1 1 0 1 0 0-2h-9z"/>
+                </svg>
+            </button>
+            
+            <button class="control-btn small-btn" id="devicesBtn" title="Connect to a device">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M6 2.75C6 1.784 6.784 1 7.75 1h6.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15h-6.5A1.75 1.75 0 0 1 6 13.25V2.75zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h6.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25h-6.5zm-6 0a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25H4V11H1.75A1.75 1.75 0 0 1 0 9.25v-6.5C0 1.784.784 1 1.75 1H4v1.5H1.75zM4 15H2v-1.5h2V15z"/>
+                    <path d="M13 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm-1-5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                </svg>
+            </button>
+
+            <!-- Volume Control -->
+            <div class="player-volume">
+                <button class="volume-btn" id="volumeBtn" title="Mute">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" id="volumeIcon">
+                        <path d="M9.741.85a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-1.28.53l-4.5-4.5H1.75A.75.75 0 0 1 1 10.38V6.12a.75.75 0 0 1 .75-.75h2.961l4.5-4.5a.75.75 0 0 1 .53-.22zm3.259 4.4a.75.75 0 0 1 1.06 0 6.5 6.5 0 0 1 0 9.19.75.75 0 1 1-1.06-1.06 5 5 0 0 0 0-7.07.75.75 0 0 1 0-1.06z"/>
+                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" id="muteIcon" style="display: none;">
+                        <path d="M13.86 5.47a.75.75 0 0 0-1.061 0l-1.47 1.47-1.47-1.47A.75.75 0 0 0 8.8 6.53L10.269 8l-1.47 1.47a.75.75 0 1 0 1.06 1.06l1.47-1.47 1.47 1.47a.75.75 0 0 0 1.06-1.06L12.39 8l1.47-1.47a.75.75 0 0 0 0-1.06z"/>
+                        <path d="M10.116 1.5A.75.75 0 0 0 8.991.85l-6.925 4.2A.75.75 0 0 0 2 5.75v5.5a.75.75 0 0 0 .066.3l.925-.562V5.75l6.925-4.2z"/>
+                    </svg>
+                </button>
+                <div class="volume-bar" id="volumeBar">
+                    <div class="volume-filled" id="volumeFilled"></div>
+                    <div class="volume-handle" id="volumeHandle"></div>
+                </div>
+            </div>
+
+            <button class="control-btn small-btn" id="fullscreenBtn" title="Full screen">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M6.064 10.229a1 1 0 0 1 0 1.414l-2.418 2.418L5 15.414V11H.586l1.353 1.353 2.418-2.418a1 1 0 0 1 1.414 0l.293.294zM11 .586v4.414h4.414l-1.353-1.353-2.418 2.418a1 1 0 0 1-1.414 0l-.293-.293a1 1 0 0 1 0-1.414l2.418-2.418L11 .586z"/>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
